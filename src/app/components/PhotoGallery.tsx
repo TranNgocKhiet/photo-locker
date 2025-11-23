@@ -177,7 +177,7 @@ export default function PhotoGallery({ initialTags }: { initialTags: string[] })
     
     
     const Toolbar = (
-        <div className="flex justify-between items-center mb-4 p-3 border rounded-lg bg-white shadow-sm">
+        <div className="flex justify-between items-center mb-4 p-3 border rounded-lg bg-white shadow-sm justify-center">
             <div>
                 <div className="flex flex-col sm:flex-row sm:items-center gap-3 w-full">
                       <button

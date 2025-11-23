@@ -20,8 +20,9 @@ export default function PhotoFullscreen({ photo, nextLink, prevLink, backLink, t
   const [showInfo, setShowInfo] = useState(false); 
   const router = useRouter();
   
-  const navbarHeight = '64px'; 
+  const navbarHeight = '5rem'; 
   const sidebarWidth = '400px'; 
+  const controlTop = `calc(${navbarHeight} - 2rem)`; // position controls closer to navbar
 
   useEffect(() => {
     setShowInfo(false); 
@@ -53,18 +54,20 @@ export default function PhotoFullscreen({ photo, nextLink, prevLink, backLink, t
         </div>
       </div>
 
-      <Link
-        href={backLink}
-        className="absolute left-6 z-[110] bg-white text-black w-10 h-10 rounded-full flex items-center justify-center transition-colors hover:bg-gray-200"
-        style={{ top: `calc(${navbarHeight} + 8px)` }}
-      >
-        ✕
-      </Link>
+      {!showInfo && (
+        <Link
+          href={backLink}
+          className="absolute left-6 z-[110] bg-white text-black w-10 h-10 rounded-full flex items-center justify-center transition-colors hover:bg-gray-200"
+          style={{ top: controlTop }}
+        >
+          ✕
+        </Link>
+      )}
 
       <button
         onClick={() => setShowInfo(!showInfo)}
         className={`absolute right-6 z-[110] w-10 h-10 rounded-full flex items-center justify-center transition-all backdrop-blur-sm border text-lg ${showInfo ? "bg-white text-black border-white" : "bg-white text-black border-transparent hover:bg-gray-200"}`}
-        style={{ top: `calc(${navbarHeight} + 8px)` }}
+        style={{ top: controlTop }}
       >
         {showInfo ? '✖' : 'ℹ'}
       </button>
@@ -76,8 +79,8 @@ export default function PhotoFullscreen({ photo, nextLink, prevLink, backLink, t
         className={`fixed right-0 bg-white shadow-2xl transition-all duration-300 ease-in-out z-[105] flex flex-col overflow-hidden`}
         style={{ 
             width: sidebarWidth, 
-            top: navbarHeight, 
-            height: `calc(100vh - ${navbarHeight})`,
+          top: navbarHeight, 
+          height: `calc(100vh - ${navbarHeight})`,
             right: showInfo ? '0' : `-${sidebarWidth}` 
         }}
       >

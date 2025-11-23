@@ -18,7 +18,7 @@ export default function DetailContent({ photo, backLink, tagName }: DetailConten
   const infoColumnClass = showInfo ? 'w-2/5' : 'w-0 overflow-hidden'; 
 
   return (
-    <div className="min-h-screen bg-gray-100 p-10 flex justify-center">
+    <div className="min-h-screen bg-gray-100 pt-20 px-10 pb-10 flex justify-center">
       <div className="bg-white p-6 rounded-xl shadow-xl max-w-6xl w-full flex gap-4">
         
         <button 
