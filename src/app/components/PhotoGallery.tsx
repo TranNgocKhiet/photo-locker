@@ -179,21 +179,21 @@ export default function PhotoGallery({ initialTags }: { initialTags: string[] })
     const Toolbar = (
         <div className="flex justify-between items-center mb-4 p-3 border rounded-lg bg-white shadow-sm">
             <div>
-                <div className="flex items-center gap-3">
-                  <button
-                      onClick={() => setIsSelectionMode(prev => !prev)}
-                      className="bg-gray-400 text-white px-4 py-2 rounded-full text-sm hover:bg-gray-500 shadow-md transition-colors"
-                  >
-                      {isSelectionMode ? "✕ Hủy Chọn" : "Chọn nhiều ảnh"}
-                  </button>
+                <div className="flex flex-col sm:flex-row sm:items-center gap-3 w-full">
+                      <button
+                          onClick={() => setIsSelectionMode(prev => !prev)}
+                          className="w-full sm:w-auto bg-gray-400 text-white px-4 py-2 rounded-full text-sm hover:bg-gray-500 shadow-md transition-colors"
+                      >
+                          {isSelectionMode ? "✕ Hủy Chọn" : "Chọn nhiều ảnh"}
+                      </button>
 
-                  <button
-                      onClick={() => setRequireAllTags(prev => !prev)}
-                      className={`px-3 bg-gray-200 py-2 rounded-full text-sm ${requireAllTags ? 'bg-gray-900 text-white' : 'hover:bg-gray-300'}`}
-                      title="Chỉ hiện ảnh chứa đủ thẻ (tag) đã chọn"
-                  >
-                      Chỉ hiện ảnh chứa đủ thẻ
-                  </button>
+                      <button
+                          onClick={() => setRequireAllTags(prev => !prev)}
+                          className={`w-full sm:w-auto px-3 bg-gray-200 py-2 rounded-full text-sm text-center ${requireAllTags ? 'bg-gray-900 text-white' : 'hover:bg-gray-300'}`}
+                          title="Chỉ hiện ảnh chứa đủ thẻ (tag) đã chọn"
+                      >
+                          Chỉ hiện ảnh chứa đủ thẻ
+                      </button>
 
                   {isSelectionMode && (
                         <>
@@ -202,8 +202,8 @@ export default function PhotoGallery({ initialTags }: { initialTags: string[] })
                                 disabled={isLoading || selectedPhotos.length === 0 || !selectedHasUnlocked}
                                 className={
                                     (isLoading || selectedPhotos.length === 0 || !selectedHasUnlocked)
-                                        ? 'ml-3 px-4 py-2 rounded-full text-sm bg-gray-100 text-gray-400'
-                                        : 'ml-3 px-4 py-2 rounded-full text-sm bg-black text-white hover:bg-gray-900'
+                                        ? 'mt-2 sm:ml-3 sm:mt-0 w-full sm:w-auto px-4 py-2 rounded-full text-sm bg-gray-100 text-gray-400'
+                                        : 'mt-2 sm:ml-3 sm:mt-0 w-full sm:w-auto px-4 py-2 rounded-full text-sm bg-black text-white hover:bg-gray-900'
                                 }
                             >
                                 🔒 Khóa ảnh đã chọn
@@ -214,8 +214,8 @@ export default function PhotoGallery({ initialTags }: { initialTags: string[] })
                                 disabled={isLoading || selectedPhotos.length === 0 || !selectedHasLocked}
                                 className={
                                     (isLoading || selectedPhotos.length === 0 || !selectedHasLocked)
-                                        ? 'ml-3 px-4 py-2 rounded-full text-sm bg-gray-100 text-gray-400'
-                                        : 'ml-3 bg-green-600 text-white px-4 py-2 rounded-full text-sm hover:bg-green-700'
+                                        ? 'mt-2 sm:ml-3 sm:mt-0 w-full sm:w-auto px-4 py-2 rounded-full text-sm bg-gray-100 text-gray-400'
+                                        : 'mt-2 sm:ml-3 sm:mt-0 w-full sm:w-auto bg-green-600 text-white px-4 py-2 rounded-full text-sm hover:bg-green-700'
                                 }
                             >
                                 🔓 Mở khóa ảnh đã chọn
@@ -267,8 +267,8 @@ export default function PhotoGallery({ initialTags }: { initialTags: string[] })
                                 disabled={isLoading || selectedPhotos.length === 0}
                                 className={
                                     (isLoading || selectedPhotos.length === 0)
-                                        ? 'ml-3 px-4 py-2 rounded-full text-sm bg-gray-100 text-gray-400'
-                                        : 'ml-3 bg-red-600 text-white px-4 py-2 rounded-full text-sm hover:bg-red-700'
+                                        ? 'mt-2 sm:ml-3 sm:mt-0 w-full sm:w-auto px-4 py-2 rounded-full text-sm bg-gray-100 text-gray-400'
+                                        : 'mt-2 sm:ml-3 sm:mt-0 w-full sm:w-auto bg-red-600 text-white px-4 py-2 rounded-full text-sm hover:bg-red-700'
                                 }
                             >
                                 🗑️ Xóa ảnh đã chọn
