@@ -94,7 +94,6 @@ export default function PhotoFullscreen({ photo, nextLink, prevLink, backLink, t
 
            <div className="space-y-2 text-sm text-gray-600">
              <p>📅 Ngày đăng: {new Date(photo.createdAt).toLocaleDateString('vi-VN')}</p>
-             <p>🆔 ID: <span className="font-mono text-xs">{photo.id}</span></p>
            </div>
 
            <div className="border-t border-gray-100"></div>
